@@ -1,0 +1,59 @@
+# Operator and UI run as two containers in one pod and share the git repository
+# through the volume mounted at /data.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsgvo
+  namespace: dsgvo
+  labels:
+    app: dsgvo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate  # RWO volume + single git writer
+  selector:
+    matchLabels:
+      app: dsgvo
+  template:
+    metadata:
+      labels:
+        app: dsgvo
+    spec:
+      serviceAccountName: dsgvo
+      containers:
+        - name: operator
+          image: dsgvo:dev
+          imagePullPolicy: Never
+          command: ["dsgvo-operator"]
+          env:
+            - name: WATCH_NAMESPACES  # namespace whitelist, comma-separated
+              value: demo
+            - name: REPO_PATH
+              value: /data/repo
+          volumeMounts:
+            - name: repo
+              mountPath: /data
+        - name: ui
+          image: dsgvo:dev
+          imagePullPolicy: Never
+          command: ["dsgvo-ui"]
+          env:
+            - name: REPO_PATH
+              value: /data/repo
+            - name: LISTEN_ADDR
+              value: 0.0.0.0:8080
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          volumeMounts:
+            - name: repo
+              mountPath: /data
+              readOnly: true
+      volumes:
+        - name: repo
+          persistentVolumeClaim:
+            claimName: dsgvo-repo

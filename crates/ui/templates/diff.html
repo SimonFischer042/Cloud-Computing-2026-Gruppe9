@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}diff {{ ns }}/{{ name }} – DSGVO{% endblock %}
+{% block content %}
+<p><a href="/d/{{ ns }}/{{ name }}">&larr; history of {{ ns }}/{{ name }}</a></p>
+<h1>{{ ns }}/{{ name }}: <code>{{ from }}</code> &rarr; <code>{{ to }}</code></h1>
+{% if lines.is_empty() %}
+<p class="muted">No differences.</p>
+{% else %}
+<pre class="diff">{% for l in lines %}<div class="{{ l.class }}">{{ l.text }}</div>{% endfor %}</pre>
+{% endif %}
+{% endblock %}

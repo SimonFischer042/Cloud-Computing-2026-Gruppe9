@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}DSGVO{% endblock %}</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1d2330; background: #f6f7f9; }
+  header { background: #1d2330; color: #fff; padding: .8rem 1.5rem; }
+  header a { color: #fff; text-decoration: none; font-weight: 600; }
+  header small { opacity: .7; margin-left: .5rem; }
+  main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid #e3e6eb; }
+  th { background: #eef0f4; }
+  code, pre { font-family: ui-monospace, monospace; font-size: .85rem; }
+  pre { background: #fff; border: 1px solid #e3e6eb; padding: 1rem; overflow-x: auto; }
+  .diff { padding: 0; }
+  .diff div { padding: 0 1rem; white-space: pre; }
+  .add { background: #e6ffec; } .del { background: #ffebe9; } .ctx { color: #555; }
+  .flash { background: #e6f4ff; border: 1px solid #9ccaff; padding: .6rem 1rem; margin-bottom: 1rem; }
+  .error { background: #ffebe9; border: 1px solid #ff9a9a; padding: .6rem 1rem; }
+  .muted { color: #888; }
+  .actions a, .actions button { margin-right: .5rem; }
+  button { cursor: pointer; }
+  form.inline { display: inline; }
+</style>
+</head>
+<body>
+<header><a href="/">DSGVO</a><small>Deployment Snapshot Generation and Versioning Operator</small></header>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ ns }}/{{ name }}@{{ short }} – DSGVO{% endblock %}
+{% block content %}
+<p><a href="/d/{{ ns }}/{{ name }}">&larr; history of {{ ns }}/{{ name }}</a></p>
+<h1>{{ ns }}/{{ name }} @ <code>{{ short }}</code></h1>
+<pre>{{ yaml }}</pre>
+{% endblock %}

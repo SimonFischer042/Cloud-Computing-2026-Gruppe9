@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ ns }}/{{ name }} – DSGVO{% endblock %}
+{% block content %}
+<p><a href="/">&larr; all deployments</a></p>
+<h1>{{ ns }}/{{ name }}</h1>
+{% if let Some(m) = msg %}<div class="flash">{{ m }}</div>{% endif %}
+{% if current.is_none() %}<p class="muted">This deployment is currently deleted. Rolling back re-creates it.</p>{% endif %}
+<table>
+  <tr><th>Commit</th><th>Date</th><th>Change</th><th>Actions</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td><code>{{ row.rev.short }}</code></td>
+    <td>{{ row.rev.date }}</td>
+    <td>{{ row.rev.message }}</td>
+    <td class="actions">
+      {% if row.rev.deleted %}<span class="muted">deleted</span>{% else %}
+        <a href="/d/{{ ns }}/{{ name }}/rev/{{ row.rev.commit }}">view</a>
+        {% if let Some(p) = row.prev %}<a href="/d/{{ ns }}/{{ name }}/diff?from={{ p }}&to={{ row.rev.commit }}">diff prev</a>{% endif %}
+        {% if !row.is_current %}
+          {% if let Some(c) = current %}<a href="/d/{{ ns }}/{{ name }}/diff?from={{ row.rev.commit }}&to={{ c }}">diff current</a>{% endif %}
+          {% if can_rollback %}
+          <form class="inline" method="post" action="/d/{{ ns }}/{{ name }}/rev/{{ row.rev.commit }}/rollback"
+                onsubmit="return confirm('{{ verb }} {{ ns }}/{{ name }} to {{ row.rev.short }}?')">
+            <button>{{ verb }}</button>
+          </form>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Compare two revisions</h2>
+<form method="get" action="/d/{{ ns }}/{{ name }}/diff">
+  <select name="from">{% for row in rows %}{% if !row.rev.deleted %}<option value="{{ row.rev.commit }}"{% if loop.index == 2 %} selected{% endif %}>{{ row.rev.short }} – {{ row.rev.message }} ({{ row.rev.date }})</option>{% endif %}{% endfor %}</select>
+  &rarr;
+  <select name="to">{% for row in rows %}{% if !row.rev.deleted %}<option value="{{ row.rev.commit }}">{{ row.rev.short }} – {{ row.rev.message }} ({{ row.rev.date }})</option>{% endif %}{% endfor %}</select>
+  <button>diff</button>
+</form>
+{% endblock %}

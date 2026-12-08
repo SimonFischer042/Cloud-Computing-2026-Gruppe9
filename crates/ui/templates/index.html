@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tracked deployments</h1>
+{% if groups.is_empty() %}
+<p class="muted">No deployments recorded yet. Is the operator running and watching a namespace?</p>
+{% endif %}
+{% for (ns, entries) in groups %}
+<h2>{{ ns }}</h2>
+<table>
+  <tr><th>Deployment</th><th>Status</th></tr>
+  {% for e in entries %}
+  <tr>
+    <td><a href="/d/{{ e.namespace }}/{{ e.name }}">{{ e.name }}</a></td>
+    <td>{% if e.active %}active{% else %}<span class="muted">deleted</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+{% endblock %}
